@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
 import { Provider } from 'react-redux';
@@ -10,6 +11,7 @@ import './styles/global.css';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import Toast from './components/common/Toast';
+import ShopMindChat from './components/chat/ShopMindChat';
 
 // Pages
 import HomePage from './pages/Home/HomePage';
@@ -28,6 +30,7 @@ function App() {
       <Router>
         <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
           <Header />
+
           <main style={{ flex: 1 }}>
             <Switch>
               <Route exact path={ROUTES.HOME} component={HomePage} />
@@ -36,16 +39,26 @@ function App() {
               <Route exact path={ROUTES.LOGIN} component={LoginPage} />
               <Route exact path={ROUTES.CART} component={CartPage} />
               <Route exact path="/payment" component={PaymentPage} />
+
               <Route path={ROUTES.NOT_FOUND}>
                 <div style={{ padding: '80px 20px', textAlign: 'center' }}>
-                  <h1 style={{ fontSize: '32px', marginBottom: '12px' }}>404 - Page Not Found</h1>
-                  <p style={{ color: '#666' }}>The page you're looking for doesn't exist.</p>
+                  <h1 style={{ fontSize: '32px', marginBottom: '12px' }}>
+                    404 - Page Not Found
+                  </h1>
+                  <p style={{ color: '#666' }}>
+                    The page you're looking for doesn't exist.
+                  </p>
                 </div>
               </Route>
             </Switch>
           </main>
+
           <Footer />
         </div>
+
+        {/* Global AI Shopping Assistant */}
+        <ShopMindChat />
+
         <Toast />
       </Router>
     </Provider>

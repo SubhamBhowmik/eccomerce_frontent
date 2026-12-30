@@ -1,0 +1,336 @@
+.launcher,
+.chatWindow {
+    --green: #0b7a4b;
+    --green-bright: #19b36b;
+    --tint: #eaf8f0;
+    --ink: #13241c;
+    --muted: #43554b;
+    --line: #dceae2;
+    position: fixed;
+    z-index: 9999;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+.launcher {
+    right: 24px;
+    bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 22px;
+    border: 0;
+    border-radius: 30px;
+    background: linear-gradient(135deg, var(--green-bright), var(--green));
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(11, 122, 75, 0.35);
+}
+
+/* Full-height side panel */
+.chatWindow {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    width: min(420px, 100%);
+    /* 50% transparent glass effect */
+    background: linear-gradient(180deg, rgba(220, 245, 231, 0.55), rgba(255, 255, 255, 0.5) 45%);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--ink);
+    box-shadow: -8px 0 40px rgba(19, 36, 28, 0.14);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.header h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.online {
+    color: var(--green);
+    font-size: 12px;
+}
+
+.avatar,
+.orb {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #5be0a0, var(--green));
+    color: white;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+}
+
+.closeButton {
+    margin-left: auto;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px 18px;
+    overflow-y: auto;
+}
+
+.welcome {
+    margin-top: auto;
+}
+
+.orb {
+    width: 64px;
+    height: 64px;
+    font-size: 34px;
+    box-shadow: 0 0 0 10px rgba(25, 179, 107, 0.14);
+}
+
+.welcome h2 {
+    margin: 24px 0 4px;
+    font-size: 26px;
+    color: var(--green);
+}
+
+.welcome p {
+    margin: 0 0 20px;
+    color: var(--muted);
+}
+
+.quickPrompts {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 0 18px 8px;
+}
+
+.promptRow {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+    padding: 4px 14px;
+    overflow-x: auto;
+}
+
+.promptRow button {
+    flex-shrink: 0;
+}
+
+.quickPrompts button,
+.promptRow button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.quickPrompts button svg,
+.promptRow button svg {
+    color: var(--green-bright);
+}
+
+.quickPrompts button:hover,
+.promptRow button:hover {
+    border-color: var(--green-bright);
+    background: var(--tint);
+}
+
+.userMessage,
+.assistantMessage {
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.userMessage {
+    align-self: flex-end;
+    max-width: 85%;
+    padding: 10px 15px;
+    border-radius: 18px 18px 4px 18px;
+    background: #d7f3e3;
+}
+
+.userMessage p,
+.assistantMessage p {
+    margin: 0;
+    white-space: pre-wrap;
+}
+
+.productCard {
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.productCard strong {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.productCard small {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.typing {
+    display: flex;
+    justify-content: center;
+}
+
+.inputArea {
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+}
+
+.composer {
+    display: flex;
+    gap: 8px;
+    padding: 6px;
+    border: 1.5px solid var(--green-bright);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 18px rgba(25, 179, 107, 0.16);
+}
+
+.composer:focus-within {
+    box-shadow: 0 0 0 4px rgba(25, 179, 107, 0.25);
+}
+
+.composer input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 12px;
+    border: 0;
+    outline: none;
+    background: none;
+    color: var(--ink);
+    font: inherit;
+    font-size: 16px;
+}
+
+.composer button {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.composer button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.inputArea small {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media (max-width: 480px) {
+    .launcher {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+
+.cursor {
+    display: inline-block;
+    width: 7px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: var(--green-bright);
+}
+
+/* Orbit rings loader */
+.orbit {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.orbit i {
+    position: absolute;
+    inset: 0;
+    border: 2px solid rgba(2, 54, 32, 0.25);
+    border-top-color: #023620;
+    border-radius: 50%;
+    animation: orbit 1.8s linear infinite;
+}
+
+.orbit i:nth-child(1) {
+    --tilt: rotateX(70deg) rotateY(0deg);
+}
+
+.orbit i:nth-child(2) {
+    --tilt: rotateX(70deg) rotateY(60deg);
+    animation-duration: 2.2s;
+}
+
+.orbit i:nth-child(3) {
+    --tilt: rotateX(70deg) rotateY(-60deg);
+    animation-duration: 2.6s;
+}
+
+.orbit b {
+    position: absolute;
+    inset: 36%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #5be0a0, #023620 75%);
+    box-shadow: 0 0 18px #19b36b;
+}
+
+@keyframes orbit {
+    from {
+        transform: var(--tilt) rotateZ(0deg);
+    }
+
+    to {
+        transform: var(--tilt) rotateZ(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .orbit i {
+        animation: none;
+        transform: var(--tilt);
+    }
+}

@@ -1,5 +1,6 @@
 {
   "name": "shopindia",
+  "proxy": "https://eccomerce-spring-2.onrender.com",
   "version": "1.0.0",
   "description": "ShopIndia - Enterprise MVC E-commerce Frontend",
   "private": true,
