@@ -1,4 +1,4 @@
-const SHOPMIND_API_URL = process.env.SHOPMIND_API_URL_NEW;
+const SHOPMIND_API_URL = process.env.REACT_APP_SHOPMIND_API_URL;
 
 function buildRequest(userId, message, token) {
     if (!SHOPMIND_API_URL) {
